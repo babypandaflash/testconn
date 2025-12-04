@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DApp Connect Wallet</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/@reown/appkit@latest/dist/style.css" />
+
+  <style>
+    body {
+      background: #0d0d10;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+
+    #connectWalletBtn {
+      background: #1a1a1a;
+      padding: 15px 30px;
+      border-radius: 12px;
+      border: 1px solid #333;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #connectWalletBtn:hover {
+      background: #222;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="connectWalletBtn">Connect Wallet</button>
+
+  <div id="app"></div>
+
+  <!-- UMD Reown AppKit -->
+  <script src="https://unpkg.com/@reown/appkit@latest/dist/index.umd.js"></script>
+
+  <script>
+    // Project ID kamu
+    const projectId = "c418adcd418b3d02290efbdaaa54929b";
+
+    const ethereum = ReownAppKit.networks.ethereum;
+
+    // Client
+    const client = new ReownAppKit.AppKitClient({
+      projectId,
+      networks: [ethereum]
+    });
+
+    // Modal Connect Wallet
+    const appKit = new ReownAppKit.AppKit({
+      client,
+      network: ethereum,
+      themeMode: "dark",
+    });
+
+    // Button action
+    document.getElementById("connectWalletBtn").onclick = () => {
+      appKit.open();
+    };
+  </script>
+
+</body>
+</html>
